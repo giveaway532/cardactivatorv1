@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Activation Page</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        flex-direction: column;
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    input {
+        padding: 10px;
+        width: 200px;
+        border: none;
+        border-radius: 5px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        background-color: #00c6ff;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #0072ff;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .progress-container {
+        width: 300px;
+        background-color: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        margin: 20px auto;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 20px;
+        width: 0%;
+        background-color: #00ffcc;
+        transition: width 1s linear;
+    }
+
+    .status-text {
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+
+    .error {
+        margin-top: 10px;
+        color: #ff8080;
+    }
+
+    .disclaimer {
+        position: absolute;
+        bottom: 10px;
+        font-size: 10px;
+        text-transform: uppercase;
+        opacity: 0.7;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- FIRST STEP -->
+    <div id="step1">
+        <input type="text" placeholder="Enter something">
+        <br>
+        <button onclick="goToStep2()">Activate</button>
+    </div>
+
+    <!-- SECOND STEP -->
+    <div id="step2" class="hidden">
+        <input type="text" placeholder="1-1000">
+        <br>
+        <button onclick="startProgress()">Activate</button>
+    </div>
+
+    <!-- PROGRESS -->
+    <div id="progressSection" class="hidden">
+        <div class="status-text" id="statusText">Verifying card</div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="error" id="errorText"></div>
+    </div>
+
+</div>
+
+<div class="disclaimer">
+    DISCLAIMER: WE ARE NOT RESPONSIBLE FOR ANY ILLEGAL ACTIVITY
+</div>
+
+<script>
+function goToStep2() {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function startProgress() {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("progressSection").classList.remove("hidden");
+
+    let progress = 0;
+    let bar = document.getElementById("progressBar");
+    let statusText = document.getElementById("statusText");
+    let errorText = document.getElementById("errorText");
+
+    let totalTime = 90; // seconds
+    let intervalTime = 1000; // 1 second
+    let maxProgress = 90; // stop at 90%
+
+    let timer = setInterval(() => {
+        progress++;
+
+        let percent = (progress / totalTime) * 100;
+
+        if (percent >= maxProgress) {
+            percent = maxProgress;
+            bar.style.width = percent + "%";
+            clearInterval(timer);
+
+            errorText.textContent = "Failed to activate card. Please try again later.";
+            return;
+        }
+
+        bar.style.width = percent + "%";
+
+        // Change status text
+        if (progress <= 30) {
+            statusText.textContent = "Verifying card";
+        } else {
+            statusText.textContent = "Sending card for activation";
+        }
+
+    }, intervalTime);
+}
+</script>
+
+</body>
+</html>
